@@ -143,7 +143,22 @@
         the email + text signup popup from snippets/alerts-signup.liquid. Regular announcements
         are suppressed above while this is on.
       {%- endcomment -%}
-      <div class="announcement-bar announcement-bar--one-announcement alerts-announcement">
+      {%- comment -%}
+        Mobile (<750px) swaps the alerts prompt for a return-policy link. Desktop is unchanged.
+      {%- endcomment -%}
+      {%- if shop.refund_policy != blank -%}
+        <div class="announcement-bar announcement-bar--one-announcement alerts-announcement alerts-announcement--returns">
+          <p class="announcement-bar__message h5">Hazel Return Policy.</p>
+          <a
+            href="{{ shop.refund_policy.url }}"
+            class="alerts-announcement__btn h5 link link--text focus-inset animate-arrow"
+          >
+            View
+            {% render 'icon-arrow' %}
+          </a>
+        </div>
+      {%- endif -%}
+      <div class="announcement-bar announcement-bar--one-announcement alerts-announcement{% if shop.refund_policy != blank %} alerts-announcement--signup{% endif %}">
         {%- if section.settings.alerts_message != blank -%}
           <p class="announcement-bar__message h5">{{ section.settings.alerts_message | escape }}</p>
         {%- endif -%}
@@ -283,6 +298,11 @@
     }
   }
   .alerts-announcement__btn .icon-arrow { width: 1.2rem; }
+  .alerts-announcement--returns { display: none; }
+  @media (max-width: 749px) {
+    .alerts-announcement--returns { display: flex; }
+    .alerts-announcement--signup { display: none; }
+  }
 </style>
 
 {% schema %}
